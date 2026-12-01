@@ -52,7 +52,7 @@ SENSITIVE: list[tuple[re.Pattern[str], str]] = [
 PUBLIC = {"0.0.0.0/0", "0.0.0.0", "127.0.0.1", "169.254.169.254"}
 # Style rule (WRITING-STYLE.md): no emojis; status is written as words.
 EMOJI = re.compile("[\U0001f000-\U0001faff\u2600-\u27bf\u2b00-\u2bff\u23e9-\u23fa\u25b6\ufe0f]")
-FILE_LINE = re.compile(r"(?:ts|tsx|js|mjs|py|ya?ml|json|sh|md|sql|tf):\d+$")
+FILE_LINE = re.compile(r"(?:kt|kts|swift|ts|tsx|js|mjs|py|ya?ml|json|sh|md|sql|tf):\d+$")
 
 
 def frontmatter(path: Path) -> dict[str, object] | None:
