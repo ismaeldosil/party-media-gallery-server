@@ -7,6 +7,8 @@ import {
   createPartySchema,
   updatePartySchema,
   listPartiesSchema,
+  joinPartySchema,
+  joinByAccessCodeSchema,
 } from '../../services/partyService.js';
 import { mediaService, listMediaSchema } from '../../services/mediaService.js';
 import { sendSuccess, sendPaginated } from '../../utils/apiResponse.js';
@@ -125,7 +127,7 @@ partiesRouter.post(
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
       const id = req.params['id']!;
-      const { accessCode } = req.body;
+      const { accessCode } = joinPartySchema.parse(req.body);
       await partyService.joinParty(id, req.user!.id, accessCode);
 
       sendSuccess(res, null, { message: 'Joined party successfully' });
@@ -187,14 +189,14 @@ partiesRouter.post(
   authenticate,
   async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const { accessCode } = req.body;
+      const body = joinByAccessCodeSchema.safeParse(req.body);
 
-      if (!accessCode) {
+      if (!body.success) {
         res.status(400).json({ success: false, message: 'Access code is required' });
         return;
       }
 
-      const party = await partyService.joinByAccessCode(req.user!.id, accessCode);
+      const party = await partyService.joinByAccessCode(req.user!.id, body.data.accessCode);
 
       sendSuccess(res, { party }, { message: 'Joined party successfully' });
     } catch (error) {

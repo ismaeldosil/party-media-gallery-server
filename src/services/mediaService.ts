@@ -110,7 +110,11 @@ export const mediaService = {
       data.contentType
     );
 
-    logger.info(`Upload URL generated`, { userId, partyId: data.partyId, mediaType: data.mediaType });
+    logger.info(`Upload URL generated`, {
+      userId,
+      partyId: data.partyId,
+      mediaType: data.mediaType,
+    });
 
     return uploadData;
   },

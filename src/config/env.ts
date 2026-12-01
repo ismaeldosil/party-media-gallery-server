@@ -1,4 +1,10 @@
+import { config as loadEnvFile } from 'dotenv';
 import { z } from 'zod';
+
+// Read `.env` from the working directory before validating. Variables that are already set in
+// the environment are kept (dotenv never overrides them), so deployments configure the process
+// and local development uses the file.
+loadEnvFile();
 
 const envSchema = z.object({
   // Server

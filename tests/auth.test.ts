@@ -103,9 +103,7 @@ describe('Auth Routes', () => {
       vi.mocked(prisma.user.findFirst).mockResolvedValue(null);
       vi.mocked(prisma.user.create).mockResolvedValue(mockUser);
 
-      const response = await request(app)
-        .post('/api/v1/auth/register')
-        .send(validRegisterData);
+      const response = await request(app).post('/api/v1/auth/register').send(validRegisterData);
 
       expect(response.status).toBe(201);
       expect(response.body.success).toBe(true);
@@ -116,9 +114,7 @@ describe('Auth Routes', () => {
     it('should return 409 if user already exists', async () => {
       vi.mocked(prisma.user.findFirst).mockResolvedValue(mockUser);
 
-      const response = await request(app)
-        .post('/api/v1/auth/register')
-        .send(validRegisterData);
+      const response = await request(app).post('/api/v1/auth/register').send(validRegisterData);
 
       expect(response.status).toBe(409);
       expect(response.body.success).toBe(false);
@@ -137,11 +133,9 @@ describe('Auth Routes', () => {
     });
 
     it('should return 400 for missing required fields', async () => {
-      const response = await request(app)
-        .post('/api/v1/auth/register')
-        .send({
-          firebaseToken: 'valid-token',
-        });
+      const response = await request(app).post('/api/v1/auth/register').send({
+        firebaseToken: 'valid-token',
+      });
 
       expect(response.status).toBe(400);
       expect(response.body.success).toBe(false);

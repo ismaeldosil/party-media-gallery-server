@@ -22,7 +22,7 @@ export function validate<T>(schema: ZodSchema<T>, part: RequestPart = 'body') {
     }
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    req[part] = result.data as typeof req[typeof part];
+    req[part] = result.data as (typeof req)[typeof part];
     next();
   };
 }
