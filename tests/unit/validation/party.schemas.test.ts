@@ -13,7 +13,10 @@ const venueSchema = z
   .optional();
 
 const createPartySchema = z.object({
-  title: z.string().min(3, 'Title must be at least 3 characters').max(100, 'Title must be at most 100 characters'),
+  title: z
+    .string()
+    .min(3, 'Title must be at least 3 characters')
+    .max(100, 'Title must be at most 100 characters'),
   description: z.string().max(2000).optional(),
   coverImageUrl: z.string().url().optional(),
   startsAt: z.coerce.date(),

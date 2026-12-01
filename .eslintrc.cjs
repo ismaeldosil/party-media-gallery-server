@@ -34,5 +34,13 @@ module.exports = {
     '@typescript-eslint/no-unsafe-return': 'warn',
     'no-console': ['warn', { allow: ['warn', 'error'] }],
   },
-  ignorePatterns: ['dist', 'node_modules', 'coverage', '*.js', '*.cjs', 'tests', 'vitest.config.ts'],
+  ignorePatterns: [
+    'dist',
+    'node_modules',
+    'coverage',
+    '*.js',
+    '*.cjs',
+    'tests',
+    'vitest.config.ts',
+  ],
 };

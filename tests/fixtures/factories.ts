@@ -145,7 +145,10 @@ export const createSuccessResponse = <T>(data: T, message?: string) => ({
   message,
 });
 
-export const createErrorResponse = (message: string, errors?: Array<{ path: string; message: string }>) => ({
+export const createErrorResponse = (
+  message: string,
+  errors?: Array<{ path: string; message: string }>
+) => ({
   success: false,
   message,
   errors,

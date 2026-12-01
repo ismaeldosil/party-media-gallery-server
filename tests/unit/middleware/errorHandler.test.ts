@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ZodError, z } from 'zod';
-import { createRequestMock, createResponseMock, createNextMock, createLoggerMock } from '../../fixtures/mocks.js';
+import {
+  createRequestMock,
+  createResponseMock,
+  createNextMock,
+  createLoggerMock,
+} from '../../fixtures/mocks.js';
 
 // Mock logger
 vi.mock('../../../src/utils/logger.js', () => ({
@@ -103,7 +108,7 @@ describe('Error Handler Middleware', () => {
             expect.objectContaining({ path: 'email' }),
             expect.objectContaining({ path: 'age' }),
           ]),
-        }),
+        })
       );
     });
 
@@ -128,7 +133,7 @@ describe('Error Handler Middleware', () => {
       expect(mockRes.json).toHaveBeenCalledWith(
         expect.objectContaining({
           success: false,
-        }),
+        })
       );
     });
   });

@@ -197,12 +197,18 @@ describe('User Service', () => {
 
   describe('searchUsers', () => {
     it('should return matching users', async () => {
-      const mockUsers = [createMockUser({ username: 'test1' }), createMockUser({ username: 'test2' })];
+      const mockUsers = [
+        createMockUser({ username: 'test1' }),
+        createMockUser({ username: 'test2' }),
+      ];
       mockPrisma.user.findMany.mockResolvedValue(mockUsers);
 
       const result = await mockPrisma.user.findMany({
         where: {
-          OR: [{ username: { contains: 'test', mode: 'insensitive' } }, { firstName: { contains: 'test', mode: 'insensitive' } }],
+          OR: [
+            { username: { contains: 'test', mode: 'insensitive' } },
+            { firstName: { contains: 'test', mode: 'insensitive' } },
+          ],
         },
         take: 20,
       });

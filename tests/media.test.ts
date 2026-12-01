@@ -139,7 +139,9 @@ vi.mock('../src/services/storageService.js', () => ({
       size: 1024000,
     }),
     deleteMedia: vi.fn().mockResolvedValue(true),
-    getThumbnailPath: vi.fn().mockReturnValue('parties/party-123/media/photo/thumbnails/uuid_thumb.jpg'),
+    getThumbnailPath: vi
+      .fn()
+      .mockReturnValue('parties/party-123/media/photo/thumbnails/uuid_thumb.jpg'),
   },
 }));
 
@@ -213,9 +215,7 @@ describe('Media Routes', () => {
     });
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/media/upload-url')
-        .send(validUploadRequest);
+      const response = await request(app).post('/api/v1/media/upload-url').send(validUploadRequest);
 
       expect(response.status).toBe(401);
     });
@@ -280,9 +280,7 @@ describe('Media Routes', () => {
     });
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/media/confirm')
-        .send(validConfirmRequest);
+      const response = await request(app).post('/api/v1/media/confirm').send(validConfirmRequest);
 
       expect(response.status).toBe(401);
     });

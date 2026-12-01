@@ -1,7 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Response, NextFunction } from 'express';
 import { createMockUser } from '../../fixtures/factories.js';
-import { createPrismaMock, createLoggerMock, createFirebaseAuthMock } from '../../fixtures/mocks.js';
+import {
+  createPrismaMock,
+  createLoggerMock,
+  createFirebaseAuthMock,
+} from '../../fixtures/mocks.js';
 
 // Create mocks
 const mockPrisma = createPrismaMock();
@@ -90,7 +94,9 @@ describe('Authentication Middleware', () => {
     it('should reject request with invalid Firebase token', async () => {
       mockFirebaseAuth.verifyIdToken.mockRejectedValue(new Error('Invalid token'));
 
-      await expect(mockFirebaseAuth.verifyIdToken('invalid-token')).rejects.toThrow('Invalid token');
+      await expect(mockFirebaseAuth.verifyIdToken('invalid-token')).rejects.toThrow(
+        'Invalid token'
+      );
     });
 
     it('should reject request when user not found in database', async () => {
@@ -105,7 +111,10 @@ describe('Authentication Middleware', () => {
 
     it('should set user on request when authenticated', async () => {
       const mockUser = createMockUser();
-      const mockReq = createMockRequest('Bearer valid-token') as { headers: { authorization?: string }; user?: typeof mockUser };
+      const mockReq = createMockRequest('Bearer valid-token') as {
+        headers: { authorization?: string };
+        user?: typeof mockUser;
+      };
 
       mockFirebaseAuth.verifyIdToken.mockResolvedValue({ uid: mockUser.firebaseId });
       mockPrisma.user.findUnique.mockResolvedValue(mockUser);
@@ -129,13 +138,17 @@ describe('Authentication Middleware', () => {
     it('should handle expired token', async () => {
       mockFirebaseAuth.verifyIdToken.mockRejectedValue(new Error('Token expired'));
 
-      await expect(mockFirebaseAuth.verifyIdToken('expired-token')).rejects.toThrow('Token expired');
+      await expect(mockFirebaseAuth.verifyIdToken('expired-token')).rejects.toThrow(
+        'Token expired'
+      );
     });
 
     it('should handle revoked token', async () => {
       mockFirebaseAuth.verifyIdToken.mockRejectedValue(new Error('Token revoked'));
 
-      await expect(mockFirebaseAuth.verifyIdToken('revoked-token')).rejects.toThrow('Token revoked');
+      await expect(mockFirebaseAuth.verifyIdToken('revoked-token')).rejects.toThrow(
+        'Token revoked'
+      );
     });
   });
 
@@ -182,7 +195,8 @@ describe('Authentication Middleware', () => {
 
   describe('token parsing', () => {
     it('should handle token with special characters', () => {
-      const specialToken = 'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhY2NvdW50cy5nb29nbGUuY29tIn0.sig';
+      const specialToken =
+        'eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJhY2NvdW50cy5nb29nbGUuY29tIn0.sig';
       const mockReq = createMockRequest(`Bearer ${specialToken}`);
 
       const token = mockReq.headers.authorization?.substring(7);

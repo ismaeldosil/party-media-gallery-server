@@ -180,9 +180,7 @@ describe('Parties Routes', () => {
       vi.mocked(prisma.partyEvent.findMany).mockResolvedValue([mockParty]);
       vi.mocked(prisma.partyEvent.count).mockResolvedValue(100);
 
-      const response = await request(app)
-        .get('/api/v1/parties')
-        .query({ page: 2, limit: 10 });
+      const response = await request(app).get('/api/v1/parties').query({ page: 2, limit: 10 });
 
       expect(response.status).toBe(200);
       expect(response.body.meta).toBeDefined();
@@ -193,9 +191,7 @@ describe('Parties Routes', () => {
       vi.mocked(prisma.partyEvent.findMany).mockResolvedValue([mockParty]);
       vi.mocked(prisma.partyEvent.count).mockResolvedValue(1);
 
-      const response = await request(app)
-        .get('/api/v1/parties')
-        .query({ status: 'PLANNED' });
+      const response = await request(app).get('/api/v1/parties').query({ status: 'PLANNED' });
 
       expect(response.status).toBe(200);
       expect(prisma.partyEvent.findMany).toHaveBeenCalled();
@@ -205,9 +201,7 @@ describe('Parties Routes', () => {
       vi.mocked(prisma.partyEvent.findMany).mockResolvedValue([mockParty]);
       vi.mocked(prisma.partyEvent.count).mockResolvedValue(1);
 
-      const response = await request(app)
-        .get('/api/v1/parties')
-        .query({ hostId: 'user-123' });
+      const response = await request(app).get('/api/v1/parties').query({ hostId: 'user-123' });
 
       expect(response.status).toBe(200);
     });
@@ -222,9 +216,7 @@ describe('Parties Routes', () => {
     };
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/parties')
-        .send(validPartyData);
+      const response = await request(app).post('/api/v1/parties').send(validPartyData);
 
       expect(response.status).toBe(401);
     });
@@ -373,8 +365,7 @@ describe('Parties Routes', () => {
     });
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/parties/party-123/join');
+      const response = await request(app).post('/api/v1/parties/party-123/join');
 
       expect(response.status).toBe(401);
     });
@@ -392,8 +383,7 @@ describe('Parties Routes', () => {
 
   describe('POST /api/v1/parties/:id/leave', () => {
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/parties/party-123/leave');
+      const response = await request(app).post('/api/v1/parties/party-123/leave');
 
       expect(response.status).toBe(401);
     });
@@ -415,8 +405,7 @@ describe('Parties Routes', () => {
       vi.mocked(prisma.partyAttendee.findMany).mockResolvedValue([mockAttendee]);
       vi.mocked(prisma.partyAttendee.count).mockResolvedValue(1);
 
-      const response = await request(app)
-        .get('/api/v1/parties/party-123/attendees');
+      const response = await request(app).get('/api/v1/parties/party-123/attendees');
 
       expect(response.status).toBe(200);
       expect(response.body.data).toBeInstanceOf(Array);
@@ -460,8 +449,7 @@ describe('Parties Routes', () => {
       vi.mocked(prisma.mediaContent.findMany).mockResolvedValue([]);
       vi.mocked(prisma.mediaContent.count).mockResolvedValue(0);
 
-      const response = await request(app)
-        .get('/api/v1/parties/party-123/media');
+      const response = await request(app).get('/api/v1/parties/party-123/media');
 
       expect(response.status).toBe(200);
       expect(response.body.data).toBeInstanceOf(Array);

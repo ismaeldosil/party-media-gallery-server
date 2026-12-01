@@ -1,6 +1,15 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createMockMediaContent, createMockPartyEvent, createMockAttendee, createMockUser } from '../../fixtures/factories.js';
-import { createPrismaMock, createLoggerMock, createStorageServiceMock } from '../../fixtures/mocks.js';
+import {
+  createMockMediaContent,
+  createMockPartyEvent,
+  createMockAttendee,
+  createMockUser,
+} from '../../fixtures/factories.js';
+import {
+  createPrismaMock,
+  createLoggerMock,
+  createStorageServiceMock,
+} from '../../fixtures/mocks.js';
 
 // Create mocks
 const mockPrisma = createPrismaMock();
@@ -94,7 +103,9 @@ describe('Media Service', () => {
       mockStorageService.confirmUpload.mockResolvedValue(metadata);
       mockPrisma.partyEvent.findUnique.mockResolvedValue(mockParty);
       mockPrisma.mediaContent.create.mockResolvedValue(mockMedia);
-      mockStorageService.getThumbnailPath.mockReturnValue('parties/party-123/media/photo/thumbnails/uuid_thumb.jpg');
+      mockStorageService.getThumbnailPath.mockReturnValue(
+        'parties/party-123/media/photo/thumbnails/uuid_thumb.jpg'
+      );
 
       const result = await mockPrisma.mediaContent.create({
         data: {
@@ -336,7 +347,11 @@ describe('Media Service', () => {
 
     it('should throw error when already liked', async () => {
       mockPrisma.mediaContent.findUnique.mockResolvedValue(createMockMediaContent());
-      mockPrisma.mediaLike.findUnique.mockResolvedValue({ id: 'like-123', mediaId: 'media-123', userId: 'user-123' });
+      mockPrisma.mediaLike.findUnique.mockResolvedValue({
+        id: 'like-123',
+        mediaId: 'media-123',
+        userId: 'user-123',
+      });
 
       const existingLike = await mockPrisma.mediaLike.findUnique({
         where: { mediaId_userId: { mediaId: 'media-123', userId: 'user-123' } },
@@ -348,7 +363,11 @@ describe('Media Service', () => {
 
   describe('unlikeMedia', () => {
     it('should delete like and decrement count', async () => {
-      mockPrisma.mediaLike.findUnique.mockResolvedValue({ id: 'like-123', mediaId: 'media-123', userId: 'user-123' });
+      mockPrisma.mediaLike.findUnique.mockResolvedValue({
+        id: 'like-123',
+        mediaId: 'media-123',
+        userId: 'user-123',
+      });
       mockPrisma.$transaction.mockImplementation(async (operations) => {
         if (Array.isArray(operations)) {
           return Promise.all(operations);
@@ -423,7 +442,12 @@ describe('Media Service', () => {
 
   describe('removeFromFavorites', () => {
     it('should remove from favorites', async () => {
-      const mockFavorite = { id: 'fav-123', mediaId: 'media-123', userId: 'user-123', createdAt: new Date() };
+      const mockFavorite = {
+        id: 'fav-123',
+        mediaId: 'media-123',
+        userId: 'user-123',
+        createdAt: new Date(),
+      };
       mockPrisma.mediaFavorite.findUnique.mockResolvedValue(mockFavorite);
       mockPrisma.mediaFavorite.delete.mockResolvedValue(mockFavorite);
 
@@ -446,8 +470,20 @@ describe('Media Service', () => {
   describe('getUserFavorites', () => {
     it('should return paginated favorites', async () => {
       const mockFavorites = [
-        { id: 'fav-1', mediaId: 'media-1', userId: 'user-123', createdAt: new Date(), media: createMockMediaContent() },
-        { id: 'fav-2', mediaId: 'media-2', userId: 'user-123', createdAt: new Date(), media: createMockMediaContent({ id: 'media-2' }) },
+        {
+          id: 'fav-1',
+          mediaId: 'media-1',
+          userId: 'user-123',
+          createdAt: new Date(),
+          media: createMockMediaContent(),
+        },
+        {
+          id: 'fav-2',
+          mediaId: 'media-2',
+          userId: 'user-123',
+          createdAt: new Date(),
+          media: createMockMediaContent({ id: 'media-2' }),
+        },
       ];
       mockPrisma.mediaFavorite.findMany.mockResolvedValue(mockFavorites);
       mockPrisma.mediaFavorite.count.mockResolvedValue(2);

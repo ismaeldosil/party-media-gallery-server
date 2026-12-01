@@ -237,9 +237,7 @@ describe('Users Routes', () => {
     });
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .put(`/api/v1/users/${mockUser.id}`)
-        .send(updateData);
+      const response = await request(app).put(`/api/v1/users/${mockUser.id}`).send(updateData);
 
       expect(response.status).toBe(401);
       expect(response.body.success).toBe(false);
@@ -355,9 +353,7 @@ describe('Users Routes', () => {
     });
 
     it('should return 401 when not authenticated', async () => {
-      const response = await request(app)
-        .post('/api/v1/users/complete-profile')
-        .send(profileData);
+      const response = await request(app).post('/api/v1/users/complete-profile').send(profileData);
 
       expect(response.status).toBe(401);
       expect(response.body.success).toBe(false);

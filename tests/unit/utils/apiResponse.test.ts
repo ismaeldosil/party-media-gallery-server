@@ -4,7 +4,11 @@ import { createResponseMock } from '../../fixtures/mocks.js';
 // Mock the module before importing
 vi.mock('../../../src/utils/apiResponse.js', async () => {
   return {
-    sendSuccess: (res: any, data: any, options?: { message?: string; statusCode?: number; meta?: any }) => {
+    sendSuccess: (
+      res: any,
+      data: any,
+      options?: { message?: string; statusCode?: number; meta?: any }
+    ) => {
       const statusCode = options?.statusCode || 200;
       return res.status(statusCode).json({
         success: true,
@@ -21,7 +25,11 @@ vi.mock('../../../src/utils/apiResponse.js', async () => {
         errors: options?.errors,
       });
     },
-    sendPaginated: (res: any, data: any[], pagination: { page: number; limit: number; total: number }) => {
+    sendPaginated: (
+      res: any,
+      data: any[],
+      pagination: { page: number; limit: number; total: number }
+    ) => {
       const totalPages = Math.ceil(pagination.total / pagination.limit);
       return res.status(200).json({
         success: true,
@@ -80,7 +88,7 @@ describe('API Response Utils', () => {
         expect.objectContaining({
           success: true,
           message,
-        }),
+        })
       );
     });
 
@@ -94,7 +102,7 @@ describe('API Response Utils', () => {
         expect.objectContaining({
           success: true,
           meta,
-        }),
+        })
       );
     });
   });
@@ -131,7 +139,7 @@ describe('API Response Utils', () => {
         expect.objectContaining({
           success: false,
           errors,
-        }),
+        })
       );
     });
 
@@ -173,7 +181,7 @@ describe('API Response Utils', () => {
           meta: expect.objectContaining({
             totalPages: 3, // ceil(25/10) = 3
           }),
-        }),
+        })
       );
     });
 
@@ -207,7 +215,7 @@ describe('API Response Utils', () => {
             page: 5,
             totalPages: 5,
           }),
-        }),
+        })
       );
     });
   });

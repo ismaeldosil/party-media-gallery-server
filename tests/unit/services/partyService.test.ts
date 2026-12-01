@@ -1,5 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createMockPartyEvent, createMockUser, createMockAttendee, createMockVenue } from '../../fixtures/factories.js';
+import {
+  createMockPartyEvent,
+  createMockUser,
+  createMockAttendee,
+  createMockVenue,
+} from '../../fixtures/factories.js';
 import { createPrismaMock, createLoggerMock } from '../../fixtures/mocks.js';
 
 // Create mock prisma
