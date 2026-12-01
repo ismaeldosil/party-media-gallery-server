@@ -1,4 +1,9 @@
 ---
+type: Ticket Record
+title: "PGSRV-0003: The server loads its .env file"
+description: "The server did not read its .env file: dotenv was installed but never loaded, so npm run dev stopped with 'Invalid environment variables'."
+tags: [ticket, server]
+status: stable
 ticket: PGSRV-0003
 loop: LOOP-2026-12-01-013834-0020aa
 authors:

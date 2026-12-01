@@ -1,4 +1,9 @@
 ---
+type: Ticket Record
+title: "PGSRV-0001: Party, media and unit test suites"
+description: "Adds the party, media and unit test suites (303 tests) with their fixtures, sets coverage thresholds in vitest.config.ts and makes CI run the suite with coverage."
+tags: [ticket, server]
+status: stable
 ticket: PGSRV-0001
 loop: LOOP-2026-12-01-013834-0020aa
 authors:
