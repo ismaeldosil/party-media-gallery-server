@@ -19,16 +19,23 @@ npm run dev                 # http://localhost:3000, reloads on change
 The server reads `.env` from the directory it is started in. A variable that is already set in
 the environment wins over the file.
 
-`docker-compose.yml` starts PostgreSQL 15, Redis 7 and pgAdmin for local development.
+### Local database
 
-### Database schema
-
-The repository has no Prisma migrations yet, only `prisma/schema.prisma`. A new database has no
-tables until the schema is applied to it. For a local development database:
+`docker-compose.yml` starts PostgreSQL 15 and Redis 7 for local development, published on
+`127.0.0.1` only. pgAdmin is in the `tools` profile.
 
 ```bash
-npm run db:push
+docker compose up -d postgres redis
+npm run db:migrate          # applies the migrations in prisma/migrations
 ```
+
+When port 5432 or 6379 is taken on your machine, set `POSTGRES_PORT` or `REDIS_PORT` in `.env`
+and use the same port in `DATABASE_URL` or `REDIS_URL`. Docker Compose and the server read the
+same `.env`.
+
+Schema changes go through a migration: edit `prisma/schema.prisma`, run `npm run db:migrate` and
+commit the new folder in `prisma/migrations`. CI and deployments apply them with
+`npx prisma migrate deploy`.
 
 `npm run db:seed` points to `prisma/seed.ts`, which does not exist yet.
 
@@ -47,6 +54,7 @@ npm run db:push
 | `FIREBASE_PRIVATE_KEY` | yes | | |
 | `FIREBASE_CLIENT_EMAIL` | yes | | Service account email |
 | `ALGOLIA_APP_ID`, `ALGOLIA_API_KEY` | no | | |
+| `POSTGRES_PORT`, `REDIS_PORT`, `PGADMIN_PORT` | no | `5432`, `6379`, `5050` | Host ports of `docker-compose.yml`; the server does not read them |
 
 The schema that validates them is `src/config/env.ts`. The server stops at startup and names the
 invalid variables when one is missing or malformed.
