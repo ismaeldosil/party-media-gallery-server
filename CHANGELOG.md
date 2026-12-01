@@ -19,3 +19,8 @@
 
 - fix: ESLint passes, on `src` and on the whole repository (PGSRV-0002)
 - fix: the server loads `.env` at startup (PGSRV-0003)
+
+### Security
+
+- fix: dependency updates inside the declared version ranges; advisories 51 to 14, no critical
+  one left in production dependencies (PGSRV-0006)
