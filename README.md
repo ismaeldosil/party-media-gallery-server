@@ -1,7 +1,7 @@
 # Party Gallery Server
 
 Backend API for Party Gallery, the social party sharing app. The client is
-[party-media-gallery-app](https://github.com/Ismael-Playground/party-media-gallery-app)
+[party-media-gallery-app](https://github.com/ismaeldosil/party-media-gallery-app)
 (Kotlin Multiplatform).
 
 Node.js 20+, TypeScript, Express, Prisma on PostgreSQL, Firebase Admin (auth and storage),
@@ -87,3 +87,10 @@ truth for paths and request bodies.
 
 Responses use one envelope, built in `src/utils/apiResponse.ts`: `success`, then `data` or an
 error `message`, plus pagination data on list endpoints.
+
+## Documentation
+
+`docs/` is an OKF v0.2 bundle: start at [docs/index.md](docs/index.md) or the
+[reading guide](docs/READING-GUIDE.md). Each ticket has a record in `docs/tickets/`.
+Before committing a document, run `uv run scripts/okf-bundle.py index` and then
+`uv run scripts/okf-bundle.py check`.

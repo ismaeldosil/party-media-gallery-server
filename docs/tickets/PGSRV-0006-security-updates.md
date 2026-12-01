@@ -1,4 +1,9 @@
 ---
+type: Ticket Record
+title: "PGSRV-0006: Security updates inside the declared ranges"
+description: "npm audit reported 51 advisories."
+tags: [ticket, server]
+status: stable
 ticket: PGSRV-0006
 loop: LOOP-2026-12-01-015939-91caa1
 authors:

@@ -1,4 +1,9 @@
 ---
+type: Ticket Record
+title: "PGSRV-0005: Initial Prisma migration"
+description: "The repository had a Prisma schema but no migrations, so a new database had no tables and the CI step 'prisma migrate deploy' applied nothing."
+tags: [ticket, server]
+status: stable
 ticket: PGSRV-0005
 loop: LOOP-2026-12-01-015417-2f94c3
 authors:

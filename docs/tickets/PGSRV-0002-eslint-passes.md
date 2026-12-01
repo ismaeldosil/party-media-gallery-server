@@ -1,4 +1,9 @@
 ---
+type: Ticket Record
+title: "PGSRV-0002: ESLint passes"
+description: "ESLint reported 12 errors on develop, so the CI lint job failed."
+tags: [ticket, server]
+status: stable
 ticket: PGSRV-0002
 loop: LOOP-2026-12-01-013834-0020aa
 authors:
