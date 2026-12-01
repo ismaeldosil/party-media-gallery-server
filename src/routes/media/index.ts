@@ -6,7 +6,6 @@ import {
   mediaService,
   requestUploadUrlSchema,
   confirmUploadSchema,
-  listMediaSchema,
 } from '../../services/mediaService.js';
 import { sendSuccess, sendPaginated } from '../../utils/apiResponse.js';
 

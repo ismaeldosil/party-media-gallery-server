@@ -50,6 +50,16 @@ export const updatePartySchema = z.object({
     .optional(),
 });
 
+/** Body of POST /parties/:id/join. Private parties need the access code. */
+export const joinPartySchema = z.object({
+  accessCode: z.string().min(1).optional(),
+});
+
+/** Body of POST /parties/join-by-code. */
+export const joinByAccessCodeSchema = z.object({
+  accessCode: z.string().min(1),
+});
+
 export const listPartiesSchema = z.object({
   page: z.coerce.number().int().positive().default(1),
   limit: z.coerce.number().int().positive().max(100).default(20),
@@ -216,7 +226,7 @@ export const partyService = {
         where: {
           partyId_userId: {
             partyId,
-            userId: userId || '',
+            userId: userId ?? '',
           },
         },
       });
@@ -695,7 +705,7 @@ export const partyService = {
       createdAt: party.createdAt,
       host: party.host,
       venue: party.venue,
-      tags: party.tags?.map((t) => t.tag.name) || [],
+      tags: party.tags?.map((t) => t.tag.name) ?? [],
     };
   },
 };

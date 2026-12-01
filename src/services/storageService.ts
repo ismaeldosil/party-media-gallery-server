@@ -1,4 +1,4 @@
-import { getStorage, getDownloadURL } from 'firebase-admin/storage';
+import { getStorage } from 'firebase-admin/storage';
 import { v4 as uuidv4 } from 'uuid';
 import { logger } from '../utils/logger.js';
 
@@ -22,7 +22,7 @@ interface MediaMetadata {
   duration?: number;
 }
 
-const BUCKET_NAME = process.env['FIREBASE_STORAGE_BUCKET'] || 'party-gallery.appspot.com';
+const BUCKET_NAME = process.env['FIREBASE_STORAGE_BUCKET'] ?? 'party-gallery.appspot.com';
 const UPLOAD_URL_EXPIRY = 15 * 60 * 1000; // 15 minutes
 
 /**
@@ -79,7 +79,7 @@ export async function confirmUpload(filePath: string): Promise<MediaMetadata | n
     const [metadata] = await file.getMetadata();
 
     return {
-      contentType: metadata.contentType || 'application/octet-stream',
+      contentType: metadata.contentType ?? 'application/octet-stream',
       size: parseInt(metadata.size as string, 10) || undefined,
     };
   } catch (error) {
@@ -110,7 +110,7 @@ export async function deleteMedia(filePath: string): Promise<boolean> {
  */
 export function getThumbnailPath(originalPath: string): string {
   const parts = originalPath.split('/');
-  const fileName = parts.pop() || '';
+  const fileName = parts.pop() ?? '';
   const nameWithoutExt = fileName.split('.')[0];
   return [...parts, 'thumbnails', `${nameWithoutExt}_thumb.jpg`].join('/');
 }
@@ -132,7 +132,7 @@ function getExtensionFromMimeType(mimeType: string): string {
     'audio/ogg': 'ogg',
   };
 
-  return mimeToExt[mimeType] || 'bin';
+  return mimeToExt[mimeType] ?? 'bin';
 }
 
 export const storageService = {
